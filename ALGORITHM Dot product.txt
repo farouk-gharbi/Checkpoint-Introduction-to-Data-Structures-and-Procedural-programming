@@ -1,0 +1,30 @@
+FUNCTION dot_product(a , b : ARRAY_OF INTEGER[]) : STRING
+VAR
+    x : INTEGER;
+BEGIN
+    x := 0;
+    FOR i FROM 1 TO a.length step 1 DO
+        x := x + (a[i] * b[i]);
+    END_FOR;
+
+    IF (x=0) THEN
+        RETURN "orthogonal";
+    ELSE
+        RETURN "not orthogonal";
+    END_IF
+END
+
+
+ALGORITHM principal
+VAR
+    v1 : ARRAY_OF INTEGER[];
+    v2 : ARRAY_OF INTEGER[];
+    
+BEGIN
+    IF (v1.length<>v2.length OR v1.length<2 OR v1.length>3) THEN
+        write("error");
+    ELSE
+        write(dot_product(v1, v2));
+    END_IF
+    
+END

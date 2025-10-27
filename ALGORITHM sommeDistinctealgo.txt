@@ -1,0 +1,40 @@
+ALGORITHM sommeDistincte
+VAR
+    t : ARRAY_OF INTEGER[];
+    d : ARRAY_OF INTEGER[];
+    sum : INTEGER;=0;
+    verif : BOOLEAN;
+BEGIN
+    for i FROM 1 TO t.length STEP 1 DO;
+        verif := FALSE;
+        for j FROM 1 TO d.length STEP 1 DO;
+            if (T[i]=d[j])THEN;
+                verif := TRUE;
+            END_IF
+        END_FOR
+        if (verif = FALSE) THEN;
+            sum := sum + t[i];
+        END_IF
+    END_FOR
+    FOR i FROM 1 TO d.length STEP 1 DO;
+        verif := FALSE;
+        for j FROM 1 TO t.length STEP 1 DO;
+            if (d[i]=t[j])THEN;
+                verif := TRUE;
+            END_IF
+        END_FOR
+        if (verif = FALSE) THEN;
+            sum := sum + d[i];
+        END_IF
+
+    END_FOR
+    write("sum =" sum);
+END
+
+
+
+
+
+
+
+
